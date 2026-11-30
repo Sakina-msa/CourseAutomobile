@@ -1,0 +1,3 @@
+# Simulateur de course automobile
+Projet transversal L3 MIAGE – Université Paris Nanterre
+Membres : ...
