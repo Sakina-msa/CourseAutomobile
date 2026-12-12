@@ -59,7 +59,7 @@ public class TestsCourse {
         course.demarrer();
         ResultatCourse r = new Simulation(course).executer();
         List<Participation> cl = r.getClassement();
-        verifier(cl.get(0).getVoiture().getNom().equals("BMW")
+        verifier(cl.get(0).getVoiture().getNom().equals("Ferrari")
                         && cl.get(1).getVoiture().getNom().equals("BMW")
                         && cl.get(2).getVoiture().getNom().equals("Renault")
                         && r.getNombreToursTotal() == 10,
