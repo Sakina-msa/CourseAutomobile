@@ -7,9 +7,9 @@ public class Voiture {
     private String marque;
     private double vitesse; // en km par tour
 
-    public Voiture(String id, String nom, String marque, double vitesse) {
+    public Voiture(String id, String nom, String marque, double vitesse) throws DonneeInvalideException {
         if (vitesse <= 0) {
-            throw new IllegalArgumentException("La vitesse doit etre strictement positive.");
+            throw new DonneeInvalideException("La vitesse doit etre strictement positive.");
         }
         this.id = id;
         this.nom = nom;
@@ -25,9 +25,9 @@ public class Voiture {
     public void setNom(String nom) { this.nom = nom; }
     public void setMarque(String marque) { this.marque = marque; }
 
-    public void setVitesse(double vitesse) {
+    public void setVitesse(double vitesse) throws DonneeInvalideException {
         if (vitesse <= 0) {
-            throw new IllegalArgumentException("La vitesse doit etre strictement positive.");
+            throw new DonneeInvalideException("La vitesse doit etre strictement positive.");
         }
         this.vitesse = vitesse;
     }

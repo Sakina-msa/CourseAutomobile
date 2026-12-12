@@ -5,28 +5,33 @@
  */
 public class Main {
     public static void main(String[] args) {
-        GestionnaireCourses gestionnaire = new GestionnaireCourses();
-
         if (args.length > 0 && args[0].equals("--auto")) {
-            lancerModeAutomatique(gestionnaire);
+            lancerModeAutomatique();
         } else {
-            new Menu(gestionnaire).afficher();
+            GestionnaireCourse gc = new GestionnaireCourse();
+            GestionnaireVoitures gv = new GestionnaireVoitures(gc);
+            new MenuConsole(gv, gc).lancer();
         }
     }
 
-    private static void lancerModeAutomatique(GestionnaireCourses gestionnaire) {
+    private static void lancerModeAutomatique() {
         System.out.println("=== MODE AUTOMATIQUE ===");
-        gestionnaire.ajouterVoiture("V1", "Ferrari", "Ferrari", 20);
-        gestionnaire.ajouterVoiture("V2", "BMW", "BMW", 15);
-        gestionnaire.ajouterVoiture("V3", "Renault", "Renault", 10);
+        try {
+            GestionnaireCourse gc = new GestionnaireCourse();
+            GestionnaireVoitures gv = new GestionnaireVoitures(gc);
+            gv.ajouter(new Voiture("V1", "Ferrari", "Ferrari", 20));
+            gv.ajouter(new Voiture("V2", "BMW", "BMW", 15));
+            gv.ajouter(new Voiture("V3", "Renault", "Renault", 10));
 
-        gestionnaire.creerCourse("C1", "Grand Prix", 100);
-        Course course = gestionnaire.getCourse();
-        for (Voiture v : gestionnaire.getVoitures()) {
-            course.inscrire(v);
+            Course course = gc.creerCourse("C1", "Grand Prix", 100);
+            for (Voiture v : gv.lister()) {
+                gc.inscrireVoiture(v);
+            }
+            System.out.print(course.getInformations());
+            ResultatCourse resultat = gc.demarrer();
+            System.out.println(resultat.afficher());
+        } catch (DonneeInvalideException e) {
+            System.out.println("Erreur : " + e.getMessage());
         }
-        course.afficherInfos();
-        course.lancer();
-        course.afficherResultats();
     }
 }
