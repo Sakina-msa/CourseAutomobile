@@ -33,5 +33,18 @@ pipeline {
                 sh 'docker run --name course-automobile-run course-automobile'
             }
         }
+        stage('Operate') {
+            steps {
+                // Etat du conteneur (y compris arrete) et code de sortie
+                sh 'docker ps -a --filter name=course-automobile-run'
+                sh 'docker inspect course-automobile-run --format "Code de sortie : {{.State.ExitCode}}"'
+            }
+        }
+        stage('Monitor') {
+            steps {
+                // Logs de la simulation
+                sh 'docker logs course-automobile-run'
+            }
+        }
     }
 }
