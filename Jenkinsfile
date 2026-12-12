@@ -9,7 +9,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/Sakina-msa/simulateur-course-automobile.git'
+                git branch: 'main', url: 'https://github.com/Sakina-msa/CourseAutomobile.git'
             }
         }
         stage('Build') {
