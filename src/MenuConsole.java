@@ -29,8 +29,10 @@ public class MenuConsole {
                     case 6: configurerCourse(); break;
                     case 7: demarrerCourse(); break;
                     case 8: consulterResultats(); break;
+                    case 9: demarrerCourseConcurrente(false); break;
+                    case 10: demarrerCourseConcurrente(true); break;
                     case 0: System.out.println("Au revoir !"); break;
-                    default: System.out.println("Erreur : choix invalide, entrez un nombre entre 0 et 8.");
+                    default: System.out.println("Erreur : choix invalide, entrez un nombre entre 0 et 10.");
                 }
             } catch (DonneeInvalideException e) {
                 System.out.println("Erreur : " + e.getMessage());
@@ -50,6 +52,8 @@ public class MenuConsole {
         System.out.println("6. Creer et configurer une course");
         System.out.println("7. Demarrer une course");
         System.out.println("8. Consulter les resultats");
+        System.out.println("9. Demarrer une course en mode concurrent (threads)");
+        System.out.println("10. Demarrer une course en mode concurrent (pool de 3 threads)");
         System.out.println("0. Quitter");
         System.out.println("=========================================");
     }
@@ -134,6 +138,11 @@ public class MenuConsole {
 
     private void demarrerCourse() throws DonneeInvalideException {
         ResultatCourse resultat = gestionnaireCourse.demarrer();
+        System.out.println(resultat.afficher());
+    }
+
+    private void demarrerCourseConcurrente(boolean avecPool) throws DonneeInvalideException {
+        ResultatCourse resultat = gestionnaireCourse.demarrerConcurrent(avecPool);
         System.out.println(resultat.afficher());
     }
 

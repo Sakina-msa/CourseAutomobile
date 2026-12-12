@@ -45,6 +45,22 @@ public class GestionnaireCourse {
         return dernierResultat;
     }
 
+    /** Partie 2 : lance la course courante en mode concurrent (threads ou pool de 3 threads). */
+    public ResultatCourse demarrerConcurrent(boolean avecPool) throws DonneeInvalideException {
+        if (courseCourante == null) {
+            throw new DonneeInvalideException("Aucune course configuree.");
+        }
+        if (courseCourante.getEtat() == EtatCourse.TERMINEE) {
+            throw new DonneeInvalideException("Cette course est deja terminee. Creez une nouvelle course.");
+        }
+        courseCourante.valider();
+        courseCourante.demarrer();
+        SimulationConcurrente simulation = new SimulationConcurrente(courseCourante, 500);
+        dernierResultat = avecPool ? simulation.executerAvecPool(3) : simulation.executerAvecThreads();
+        courseCourante.terminer();
+        return dernierResultat;
+    }
+
     public Course getCourseCourante() { return courseCourante; }
     public ResultatCourse getDernierResultat() { return dernierResultat; }
 }
