@@ -29,15 +29,15 @@ public class Simulation {
     }
 
     /** Lance la course jusqu'a l'arrivee de toutes les voitures et retourne le resultat. */
-    public ResultatCourse executer() throws DonneeInvalideException {
-        course.demarrer();
+    public ResultatCourse executer() {
         System.out.println("\n===== DEPART : " + course.getNom() + " (" + course.getDistanceTotale() + " km) =====");
         while (!course.toutesArrivees()) {
             jouerTour();
         }
         course.terminer();
+        ComparateurClassement comparateur = new ComparateurClassement(course.getDistanceTotale());
         List<Participation> classement = new ArrayList<>(course.getParticipations());
-        classement.sort(new ComparateurClassement(course.getDistanceTotale()));
+        classement.sort(comparateur);
         return new ResultatCourse(classement, nombreTours);
     }
 

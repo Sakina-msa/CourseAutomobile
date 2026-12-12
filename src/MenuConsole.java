@@ -56,15 +56,11 @@ public class MenuConsole {
 
     private void ajouterVoiture() throws DonneeInvalideException {
         String id = lireTexte("Identifiant : ");
-        if (gestionnaireVoitures.existe(id)) {
-            System.out.println("Erreur : l'identifiant " + id + " est deja utilise.");
-            return;
-        }
         String nom = lireTexte("Nom : ");
         String marque = lireTexte("Marque : ");
         double vitesse = lireDouble("Vitesse (km/tour) : ");
         gestionnaireVoitures.ajouter(new Voiture(id, nom, marque, vitesse));
-        System.out.println("Voiture ajoutee.");
+        System.out.println("Voiture ajoutee avec succes.");
     }
 
     private void afficherVoitures() {

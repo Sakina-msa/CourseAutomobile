@@ -39,6 +39,7 @@ public class GestionnaireCourse {
             throw new DonneeInvalideException("Cette course est deja terminee. Creez une nouvelle course.");
         }
         courseCourante.valider();
+        courseCourante.demarrer();
         Simulation simulation = new Simulation(courseCourante);
         dernierResultat = simulation.executer();
         return dernierResultat;
