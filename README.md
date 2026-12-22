@@ -2,7 +2,7 @@
 
 Projet transversal L3 MIAGE – Université Paris Nanterre.
 
-## Compilation et exécution
+## Compilation et exécution     
 
 ```
 javac -d bin src/*.java
